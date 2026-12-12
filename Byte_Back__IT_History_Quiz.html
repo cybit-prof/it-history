@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--Created by Stan Pieklo and Claude AI Sonet 5.5 on 12/5/26; updated 12/12/26 add home buttons-->
+<html lang="en"><head><meta charset="utf-8">
+<title>Byte Back: IT History Quiz</title>
+<meta name="claude:search" content="A 50-question multiple choice quiz game on the history of computing, networking and cybersecurity. Players answer against a 20-second timer, build streaks and compete for a high score in Quick Round or Survival mode. Looks like a punched card. Also known as a trivia game or tech history quiz.">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1f1c;--onbg:var(--ink);--soft:#0c1f1c;--card:#14302b;--ink:#e8edf7;--mute:#9aa7c2;--line:#2c3957;--acc:#6f93ff;--acc-ink:#0f1626;--ok:#4cc995;--okbg:#14382c;--bad:#ef7a7a;--badbg:#3d1d22;--amber:#f2b84b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "IBM Plex Sans",system-ui,sans-serif;min-height:100vh}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,.big{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px}
+.hero h1{font-size:clamp(40px,11vw,64px);margin-bottom:10px}
+.hero p{color:var(--mute);margin:0 0 20px;max-width:46ch}
+.modes{display:grid;gap:12px}
+.mode{all:unset;cursor:pointer;display:block;border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+.mode:hover,.mode:focus-visible{border-color:var(--acc);outline:2px solid var(--acc);outline-offset:2px}
+.mode b{font:800 22px "Bricolage Grotesque",sans-serif;display:block}
+.mode span{color:var(--mute);font-size:15px}
+.best{margin-top:16px;color:var(--mute);font-size:15px}
+.hud{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;font-weight:500}
+.hud .sc{font:800 30px "Bricolage Grotesque",sans-serif}
+.hud small{color:var(--mute);font-weight:400}
+.holes{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+.h{width:14px;height:20px;border-radius:7px;border:1.5px solid var(--line);background:transparent}
+.h.ok{background:var(--ok);border-color:var(--ok)}.h.bad{background:var(--bad);border-color:var(--bad)}.h.now{border-color:var(--acc);border-width:2.5px}
+.tbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:16px}
+.tbar i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left}
+.tbar i.low{background:var(--bad)}
+.q{font-size:clamp(19px,4.6vw,23px);font-weight:600;line-height:1.35;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--card)}
+.opt kbd{font:600 15px "IBM Plex Sans",sans-serif;min-width:26px;height:26px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--mute);flex:none}
+.opt:hover:not([disabled]),.opt:focus-visible{border-color:var(--acc);outline:2px solid var(--acc);outline-offset:1px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--soft);border-left:5px solid var(--amber)}
+.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.fb b{display:block;font-size:18px}
+.btn{all:unset;cursor:pointer;display:inline-block;background:var(--acc);color:var(--acc-ink);font-weight:600;padding:12px 22px;border-radius:10px;margin-top:14px}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line);margin-left:8px}
+.end .big{font-size:clamp(44px,13vw,76px)}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0 6px}
+.stats div{min-width:84px}.stats b{display:block;font:800 26px "Bricolage Grotesque",sans-serif}.stats span{color:var(--mute);font-size:14px}
+details{margin-top:18px;border-top:1.5px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600}
+.rv{margin:12px 0;font-size:15px}.rv .m{color:var(--bad);font-weight:600}.rv .r{color:var(--ok);font-weight:600}
+.rsrow{margin-top:14px}.rsrow .btn{margin:0;padding:8px 14px;font-size:15px}
+.hud{color:var(--onbg)}.hud small{color:var(--onbg);opacity:.8}.h.now{border-color:var(--onbg)}#app>.rsrow .btn{color:var(--onbg);border-color:var(--onbg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.homebar{margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap}
+.homebar a,.homebar button{font:inherit;cursor:pointer;background:transparent;display:inline-block;color:var(--acc);border:1.5px solid var(--acc);border-radius:10px;padding:6px 14px;font-weight:600;font-size:15px;text-decoration:none}
+.homebar [hidden]{display:none}
+.homebar a:hover,.homebar a:focus-visible,.homebar button:hover,.homebar button:focus-visible{background:var(--acc);color:var(--acc-ink);outline:none}
+</style></head><body><main><div class="homebar"><a id="homeLink" href="https://cybit-prof.github.io">&larr; Home</a><button type="button" id="bbBtn" hidden>&larr; Byte Back</button></div><div id="app"></div></main>
+<script>
+const D=[{"q":"Who is often called the \"father of the computer\" for designing the Analytical Engine?","o":["Alan Turing","Charles Babbage","John von Neumann","Blaise Pascal"],"a":1,"e":""},{"q":"Who is widely considered the first computer programmer, having written an algorithm for the Analytical Engine?","o":["Grace Hopper","Ada Lovelace","Hedy Lamarr","Margaret Hamilton"],"a":1,"e":""},{"q":"What was the name of the first general-purpose electronic digital computer, completed in 1945?","o":["UNIVAC I","Colossus","ENIAC","EDVAC"],"a":2,"e":""},{"q":"Which invention in 1947 at Bell Labs replaced vacuum tubes and enabled smaller computers?","o":["Integrated circuit","Transistor","Microprocessor","Magnetic core memory"],"a":1,"e":""},{"q":"Which was the first commercially available microprocessor, released by Intel in 1971?","o":["Intel 8086","Intel 4004","Intel 8080","Intel 286"],"a":1,"e":""},{"q":"What was the predecessor of the modern internet, funded by the U.S. Department of Defense in the late 1960s?","o":["USENET","CompuServe","ARPANET","NSFNET"],"a":2,"e":""},{"q":"Who invented the World Wide Web in 1989?","o":["Vint Cerf","Marc Andreessen","Bill Gates","Tim Berners-Lee"],"a":3,"e":""},{"q":"Which company released the Apple I, its first computer, in 1976?","o":["Apple","IBM","Commodore","Atari"],"a":0,"e":""},{"q":"Who created the Linux kernel in 1991?","o":["Richard Stallman","Linus Torvalds","Dennis Ritchie","Ken Thompson"],"a":1,"e":""},{"q":"Which programming language was developed by Dennis Ritchie at Bell Labs in the early 1970s?","o":["C","Pascal","COBOL","FORTRAN"],"a":0,"e":""},{"q":"What was the first widely used graphical web browser, released in 1993?","o":["Netscape Navigator","Internet Explorer","Mosaic","Opera"],"a":2,"e":""},{"q":"Which IBM computer, introduced in 1981, helped establish the standard for personal computers?","o":["IBM 701","IBM System/360","IBM PC","IBM AS/400"],"a":2,"e":""},{"q":"Who co-founded Microsoft in 1975 along with Bill Gates?","o":["Steve Wozniak","Paul Allen","Steve Ballmer","Larry Ellison"],"a":1,"e":""},{"q":"Which British mathematician proposed the \"Turing Test\" for machine intelligence?","o":["Alan Turing","Charles Babbage","George Boole","Tommy Flowers"],"a":0,"e":""},{"q":"What was the first mass-produced personal computer with a graphical user interface and mouse, released by Apple in 1984?","o":["Apple II","Lisa","Macintosh","NeXT"],"a":2,"e":""},{"q":"Which company developed the Xerox Alto, an influential early GUI computer, in 1973?","o":["Xerox PARC","Bell Labs","MIT Lincoln Lab","DEC"],"a":0,"e":""},{"q":"In what year was Google founded?","o":["1994","1996","1998","2001"],"a":2,"e":""},{"q":"Which machine, designed by Alan Turing and others, helped break the German Enigma code during WWII?","o":["Colossus","Bombe","Z3","Mark I"],"a":1,"e":"(Turing's design built on earlier Polish work)"},{"q":"Which company launched the first iPhone in 2007?","o":["Nokia","BlackBerry","Samsung","Apple"],"a":3,"e":""},{"q":"Which supercomputer defeated chess champion Garry Kasparov in 1997?","o":["Watson","Deep Blue","AlphaGo","Cray-1"],"a":1,"e":""},{"q":"Which program, created in the early 1970s on ARPANET, is generally considered the first computer worm?","o":["Elk Cloner","Creeper","Brain","Morris"],"a":1,"e":"(the later Reaper program was written to remove it)"},{"q":"Who sent the first network email in 1971 and chose the \"@\" symbol for addresses?","o":["Ray Tomlinson","Vint Cerf","Larry Roberts","Jon Postel"],"a":0,"e":""},{"q":"On January 1, 1983, ARPANET switched over to which protocol suite, often seen as the birth of the modern Internet?","o":["NCP","X.25","TCP/IP","OSI"],"a":2,"e":""},{"q":"Who invented Ethernet while working at Xerox PARC?","o":["Robert Metcalfe","Radia Perlman","Bob Kahn","Paul Baran"],"a":0,"e":""},{"q":"Who created the Domain Name System (DNS) in 1983?","o":["Tim Berners-Lee","Jon Postel","Paul Mockapetris","Steve Crocker"],"a":2,"e":""},{"q":"Which 1988 incident, created by Robert Tappan Morris, infected a significant portion of the early Internet?","o":["The Melissa virus","The Morris Worm","Code Red","SQL Slammer"],"a":1,"e":""},{"q":"Which astronomer-turned-systems-administrator tracked down a hacker at Lawrence Berkeley Lab in 1986 and wrote The Cuckoo's Egg?","o":["Clifford Stoll","Kevin Mitnick","Bruce Schneier","Whitfield Diffie"],"a":0,"e":""},{"q":"Which famous hacker was arrested by the FBI in 1995 after a highly publicized pursuit?","o":["Adrian Lamo","Gary McKinnon","Kevin Mitnick","Albert Gonzalez"],"a":2,"e":""},{"q":"The RSA public-key cryptosystem, published in 1977, is named after its three inventors. Which set of surnames is correct?","o":["Rivest, Shamir, Adleman","Rijmen, Schneier, Adams","Rabin, Shannon, Alberti","Rivest, Shor, Aaronson"],"a":0,"e":""},{"q":"Which encryption standard was selected in 2001 to replace the aging DES?","o":["3DES","Blowfish","RC4","AES (Rijndael)"],"a":3,"e":""},{"q":"Which company developed the original SSL protocol in the mid-1990s to secure web communications?","o":["Microsoft","Netscape","Sun Microsystems","IBM"],"a":1,"e":""},{"q":"The original IEEE 802.11 Wi-Fi standard was first released in which year?","o":["1989","1993","1997","2001"],"a":2,"e":""},{"q":"The ILOVEYOU worm of 2000 spread through email attachments. In which country did it originate?","o":["Russia","China","Brazil","The Philippines"],"a":3,"e":""},{"q":"What was the core issue behind the \"Y2K bug\"?","o":["Software storing years as two digits","A flaw in Intel processors","A virus set to trigger on January 1, 2000","A shortage of IP addresses"],"a":0,"e":""},{"q":"Which malware, discovered in 2010, was designed to sabotage Iranian nuclear centrifuges?","o":["Flame","Conficker","Zeus","Stuxnet"],"a":3,"e":""},{"q":"Which widely publicized 2014 vulnerability in OpenSSL could leak server memory contents?","o":["Heartbleed","Shellshock","POODLE","BEAST"],"a":0,"e":""},{"q":"In 2016, which botnet of compromised IoT devices launched a massive DDoS attack on DNS provider Dyn?","o":["Storm","Mirai","Conficker","Zeus"],"a":1,"e":""},{"q":"Which 2017 ransomware outbreak spread using the leaked EternalBlue exploit?","o":["NotPetya","CryptoLocker","WannaCry","Locky"],"a":2,"e":""},{"q":"Which protocol was designed to succeed IPv4 and solve its address exhaustion problem?","o":["IPv5","IPv6","IPX","ICMPv6"],"a":1,"e":""},{"q":"Who released the PGP (Pretty Good Privacy) encryption software in 1991?","o":["Phil Zimmermann","Ron Rivest","Whitfield Diffie","Martin Hellman"],"a":0,"e":""},{"q":"Which 1999 email-borne macro virus infected Microsoft Word documents and forced some companies to shut down their email systems?","o":["Melissa","Klez","Sasser","Blaster"],"a":0,"e":""},{"q":"Who co-invented the TCP/IP protocols, earning the nickname \"father of the Internet\" alongside Bob Kahn?","o":["Larry Roberts","Vint Cerf","Leonard Kleinrock","J.C.R. Licklider"],"a":1,"e":""},{"q":"What was the name of the first packet-switched network, built in 1969 by the U.S. Department of Defense's research agency?","o":["ARPANET","CYCLADES","Telenet","Merit Network"],"a":0,"e":""},{"q":"Which 2003 worm infected most vulnerable SQL Server hosts within minutes and slowed Internet traffic worldwide?","o":["Code Red","SQL Slammer","Nimda","Blaster"],"a":1,"e":""},{"q":"Which wireless security protocol, introduced in 1997 as part of the original 802.11 standard, was found to have serious flaws and was later replaced by WPA?","o":["WEP","WPA3","TKIP","EAP"],"a":0,"e":""},{"q":"In 1976, Whitfield Diffie and Martin Hellman published a groundbreaking paper introducing which concept?","o":["Hash functions","Public-key cryptography","Digital certificates","Steganography"],"a":1,"e":""},{"q":"Which 2013 disclosures by Edward Snowden revealed widespread government surveillance programs run by which agency?","o":["CIA","FBI","NSA","DHS"],"a":2,"e":""},{"q":"Which 2013 malware, a type of ransomware, popularized the use of Bitcoin for ransom payments?","o":["CryptoLocker","Petya","Ryuk","Cerber"],"a":0,"e":""},{"q":"Which 2021 supply-chain attack compromised the Orion software update from SolarWinds, affecting numerous U.S. government agencies?","o":["The Colonial Pipeline attack","The Kaseya attack","The Log4Shell vulnerability","The SUNBURST attack"],"a":3,"e":"(the SolarWinds compromise)"},{"q":"Which early virus for the Apple II, written in 1982 by a 15-year-old, is considered one of the first to spread in the wild?","o":["Brain","Elk Cloner","Jerusalem","Stoned"],"a":1,"e":""}];
+const $=s=>document.querySelector(s),app=$("#app"),L="ABCD",T=20;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mem={};const store={get(k){return mem[k]||0},set(k,v){mem[k]=v}};try{["bb_quick","bb_surv"].forEach(k=>localStorage.removeItem(k))}catch(e){}
+const MODES={quick:{n:"Quick Round",d:"10 random questions. Fast and friendly.",len:10,lives:0},surv:{n:"Survival",d:"All 50 questions, 3 lives. How far can you get?",len:50,lives:3}};
+let S,tm,t0,active=false;
+function home(){
+  clearInterval(tm);active=false;$("#bbBtn").hidden=true;
+  app.innerHTML=`<div class="hero card"><h1>Byte Back</h1><p>50 questions on the history of computers, networks and cybersecurity. Answer fast: each question has a ${T}-second timer, and streaks earn bonus points.</p>
+  <div class="modes">${Object.keys(MODES).map(k=>`<button class="mode" data-m="${k}"><b>${MODES[k].n}</b><span>${MODES[k].d}</span></button>`).join("")}</div>
+  <div class="best">High scores: Quick Round ${store.get("bb_quick")}, Survival ${store.get("bb_surv")}</div><div class="rsrow"><button class="btn alt" id="rs">Reset high scores</button></div></div>`;
+  app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.m));$("#rs").onclick=()=>{mem.bb_quick=0;mem.bb_surv=0;home()};
+}
+function start(m){
+  const M=MODES[m];
+  S={m,list:shuf(D).slice(0,M.len).map(x=>{const idx=shuf([0,1,2,3]);return{...x,o:idx.map(i=>x.o[i]),a:idx.indexOf(x.a)}}),i:0,score:0,streak:0,bestStreak:0,lives:M.lives,res:[],done:false};
+  active=true;$("#bbBtn").hidden=false;ask();
+}
+function holes(){return `<div class="holes" aria-hidden="true">${S.list.map((_,i)=>`<span class="h ${S.res[i]===1?"ok":S.res[i]===0?"bad":i===S.i?"now":""}"></span>`).join("")}</div>`}
+function ask(){
+  const q=S.list[S.i];S.done=false;
+  app.innerHTML=`<div class="hud"><span class="sc" id="sc">${S.score}</span><span>${S.lives?"Lives "+"♥".repeat(S.lives)+" · ":""}Streak ${S.streak} <small>· Q${S.i+1}/${S.list.length}</small></span></div>${holes()}
+  <div class="card"><div class="tbar"><i id="tb"></i></div><p class="q">${q.q}</p><div class="opts" role="group">${q.o.map((o,k)=>`<button class="opt" data-k="${k}"><kbd>${L[k]}</kbd><span>${o}</span></button>`).join("")}</div><div id="fb"></div></div><div class="rsrow"><button class="btn alt" id="rg">Reset game</button></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));const rg=$("#rg");let arm=0;rg.onclick=()=>{if(arm){start(S.m)}else{arm=1;rg.textContent="Tap again to restart";setTimeout(()=>{arm=0;if(rg.isConnected)rg.textContent="Reset game"},4000)}};
+  t0=Date.now();clearInterval(tm);
+  tm=setInterval(()=>{const left=Math.max(0,T-(Date.now()-t0)/1000),tb=$("#tb");if(!tb)return;tb.style.transform=`scaleX(${left/T})`;tb.classList.toggle("low",left<6);if(left<=0)pick(-1)},100);
+}
+function pick(k){
+  if(S.done)return;S.done=true;clearInterval(tm);
+  const q=S.list[S.i],ok=k===q.a,left=Math.max(0,T-(Date.now()-t0)/1000);
+  let gain=0;
+  if(ok){S.streak++;S.bestStreak=Math.max(S.bestStreak,S.streak);gain=100+Math.round(left*5)+Math.min(S.streak-1,10)*10;S.score+=gain}
+  else{S.streak=0;if(S.lives)S.lives--}
+  S.res[S.i]=ok?1:0;S.list[S.i].got=k;
+  app.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("ok");else if(j===k)b.classList.add("bad")});
+  $("#sc").textContent=S.score;
+  const over=(S.lives===0&&MODES[S.m].lives>0&&!ok)||S.i===S.list.length-1;
+  const head=ok?`Correct, +${gain}`:k<0?"Time’s up":"Not quite";
+  $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}" role="status"><b>${head}</b>${ok?"":`The answer is ${q.o[q.a]}. `}${q.e}</div><button class="btn" id="nx">${over?"See results":"Next question"}</button>`;
+  $("#nx").onclick=()=>over?finish():(S.i++,ask());$("#nx").focus();
+}
+function finish(){
+  clearInterval(tm);active=false;
+  const n=S.res.length,c=S.res.filter(x=>x===1).length,pct=Math.round(c/n*100),key="bb_"+S.m,prev=store.get(key),nb=S.score>prev;
+  if(nb)store.set(key,S.score);
+  const rank=pct>=90?"Systems Architect":pct>=70?"Network Engineer":pct>=50?"Help Desk Hero":"Fresh Install";
+  const wrong=S.list.slice(0,n).filter((q,i)=>S.res[i]===0);
+  app.innerHTML=`<div class="card end"><h2 class="big">${rank}</h2><p style="color:var(--mute);margin:8px 0 0">${nb?"New high score!":"High score: "+Math.max(prev,S.score)}</p>
+  <div class="stats"><div><b>${S.score}</b><span>points</span></div><div><b>${c}/${n}</b><span>correct</span></div><div><b>${S.bestStreak}</b><span>best streak</span></div></div>
+  <button class="btn" id="again">Play again</button><button class="btn alt" id="hm">Back to Byte Back</button>
+  ${wrong.length?`<details><summary>Review ${wrong.length} missed question${wrong.length>1?"s":""}</summary>${wrong.map(q=>`<div class="rv"><b>${q.q}</b><br>${q.got>=0?`<span class="m">You said: ${q.o[q.got]}</span><br>`:`<span class="m">No answer</span><br>`}<span class="r">Answer: ${q.o[q.a]}</span></div>`).join("")}</details>`:""}</div>`;
+  $("#again").onclick=()=>start(S.m);$("#hm").onclick=home;
+}
+document.addEventListener("keydown",e=>{
+  const k=L.indexOf(e.key.toUpperCase()),n=+e.key-1;
+  if(S&&!S.done&&$(".opt")){const j=k>=0&&e.key.length===1?k:(n>=0&&n<4?n:-1);if(j>=0)pick(j)}
+});
+$("#bbBtn").addEventListener("click",()=>{
+  if(active&&!confirm("Return to Byte Back? Your current game will be lost."))return;
+  home();
+});
+$("#homeLink").addEventListener("click",e=>{
+  if(active&&!confirm("Leave the quiz? Your current game isn’t saved and will be lost."))e.preventDefault();
+});
+home();
+</script></body></html>
